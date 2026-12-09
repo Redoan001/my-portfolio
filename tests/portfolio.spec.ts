@@ -119,13 +119,13 @@ test('mobile portfolio controls advance and reverse every category', async ({ pa
 
 test('resizing across original breakpoints switches navigation and carousel layouts', async ({ page }) => {
   await page.goto('/')
-  for (const width of [767, 768, 900, 901, 767]) {
+  for (const width of [767, 768, 900, 901, 1023, 1024, 767]) {
     await page.setViewportSize({ width, height: 1000 })
     const isCarousel = width < 768
     for (const selector of ['.grid-reels', '.grid-ads', '.grid-promo']) {
       await expect(page.locator(selector)).toHaveCSS('display', isCarousel ? 'flex' : 'grid')
     }
-    await expect(page.locator('#hamburger')).toHaveCSS('display', width <= 900 ? 'flex' : 'none')
+    await expect(page.locator('#hamburger')).toHaveCSS('display', width <= 1023 ? 'flex' : 'none')
     if (isCarousel) {
       await expect(page.getByRole('button', { name: 'Next Reels', exact: true })).toBeVisible()
     } else {

@@ -56,9 +56,11 @@
   .nav-links { @apply flex list-none gap-[30px]; }
   .nav-links a { @apply text-[1.1rem] font-semibold text-white no-underline; transition: 0.3s; }
   .nav-links a:hover { @apply text-accent; }
-  .hamburger { @apply relative z-[1100] hidden cursor-pointer border-0 bg-transparent text-white; line-height: 0; }
+  .hamburger { @apply relative z-[1100] hidden h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-white; line-height: 0; }
   .btn-hire { @apply cursor-pointer rounded-[50px] border-0 bg-accent px-[25px] py-[10px] font-semibold text-white; transition: 0.3s ease; }
-  .btn-hire:hover { transform: scale(1.05); filter: brightness(1.2); box-shadow: 0 0 15px rgba(255, 76, 49, 0.4); }
+  @media (hover: hover) {
+    .btn-hire:hover { transform: scale(1.05); filter: brightness(1.2); box-shadow: 0 0 15px rgba(255, 76, 49, 0.4); }
+  }
 
   #name-reveal { @apply inline-block whitespace-nowrap; perspective: 700px; }
   .name-reveal-letter {
@@ -70,9 +72,16 @@
     backface-visibility: hidden;
     animation: name-letter-reveal 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--letter-delay) forwards;
   }
-  .hero { @apply flex min-h-[90vh] items-center justify-between px-[10%] pt-[150px] pb-[60px]; }
-  .hero-content h1 { @apply mb-[20px] text-[4.5rem] leading-[1.1] font-extrabold; }
-  .hero-image img { @apply relative z-[2] w-[400px] rounded-[20px]; }
+  /* Hero: the name never wraps, so its size is fluid and tied to the space it gets. */
+  .hero {
+    @apply flex items-center justify-between gap-[clamp(24px,4vw,64px)] px-[10%] pt-[150px] pb-[60px];
+    min-height: min(90vh, 56rem);
+    min-height: min(90svh, 56rem);
+  }
+  .hero-content { @apply min-w-0 flex-auto; }
+  .hero-content h1 { @apply mb-[20px] leading-[1.1] font-extrabold; font-size: clamp(3.5rem, 6vw, 4.5rem); }
+  .hero-image { @apply max-w-full shrink-0; }
+  .hero-image img { @apply relative z-[2] block max-w-full rounded-[20px]; width: clamp(300px, 32vw, 400px); }
   .logo-banner { @apply relative w-full overflow-hidden border-y border-white/10 bg-transparent py-[15px] backdrop-blur-[10px]; }
   .banner-track { @apply flex w-max; animation: scroll-right-to-left 45s linear infinite; }
   .banner-track img { @apply block h-auto w-screen; }
@@ -155,14 +164,30 @@
   .form-group input:focus, .form-group textarea:focus { @apply border-accent; }
   .btn-submit { @apply w-full cursor-pointer rounded-[50px] border-0 bg-accent px-[30px] py-[15px] text-[1.1rem] font-semibold text-white; transition: 0.3s; }
 
-  /* These are the original boundaries, including the separate carousel switch. */
-  @media (max-width: 900px) {
-    .hamburger { @apply flex; }
+  /* The full link row needs ~1000px; below that the menu collapses (keep in step with Navigation.tsx). */
+  @media (max-width: 1023px) {
+    .hamburger { @apply -mr-[7px] ml-[8px] flex; }
+    nav > .btn-hire { @apply ml-auto; }
     .nav-links { @apply invisible fixed top-0 -right-full z-[1050] h-screen w-full flex-col items-center justify-center backdrop-blur-[20px]; background: rgba(13, 6, 23, 0.98); transition: right 0.5s ease, visibility 0.5s; }
     .nav-links.active { @apply visible right-0; }
-    .hero { @apply flex-col text-center; }
+  }
+  /* These are the original layout boundaries, including the separate carousel switch. */
+  @media (max-width: 900px) {
+    .hero { @apply flex-col justify-center gap-0 px-[24px] pt-[130px] text-center; }
+    .hero-content { @apply w-full flex-none; }
+    .hero-content h1 { font-size: clamp(2rem, 12vw, 4.5rem); }
     .hero-image img { @apply mt-[50px] w-[300px]; }
     .expert-grid, .grid-reels, .grid-ads, .grid-promo, .contact-grid { @apply grid-cols-1; }
+  }
+  /* Phones on their side: put the portrait beside the copy instead of a screen below it. */
+  @media (max-width: 900px) and (orientation: landscape) and (max-height: 540px) {
+    .hero { @apply flex-row gap-[32px] px-[10%] pt-[110px] pb-[32px] text-left; min-height: auto; }
+    .hero-content { @apply w-auto flex-auto; }
+    .hero-content h1 { @apply mb-[12px]; font-size: clamp(2rem, 5.5vw, 3rem); }
+    .hero-image img { @apply mt-0 w-auto; max-height: calc(100svh - 140px); }
+  }
+  @media (pointer: coarse) {
+    .hero .btn-hire { @apply min-h-[44px] px-[28px]; }
   }
   @media (max-width: 768px) {
     .explore-btns { @apply flex-col items-center gap-[15px]; }
